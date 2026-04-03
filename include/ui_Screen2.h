@@ -17,6 +17,7 @@ extern void ui_event_Screen2(lv_event_t * e);
 extern lv_obj_t * ui_Screen2;
 extern lv_obj_t * ui_lblTPeigne;
 extern lv_obj_t * ui_Label3;
+extern lv_obj_t * ui_lblbatPeigne;
 // CUSTOM VARIABLES
 
 #ifdef __cplusplus

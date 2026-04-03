@@ -8,6 +8,7 @@
 lv_obj_t * ui_Screen2 = NULL;
 lv_obj_t * ui_lblTPeigne = NULL;
 lv_obj_t * ui_Label3 = NULL;
+lv_obj_t * ui_lblbatPeigne = NULL;
 // event funtions
 void ui_event_Screen2(lv_event_t * e)
 {
@@ -51,6 +52,14 @@ void ui_Screen2_screen_init(void)
     lv_obj_set_style_text_opa(ui_Label3, 255, LV_PART_MAIN | LV_STATE_DEFAULT);
     lv_obj_set_style_text_font(ui_Label3, &lv_font_montserrat_20, LV_PART_MAIN | LV_STATE_DEFAULT);
 
+    ui_lblbatPeigne = lv_label_create(ui_Screen2);
+    lv_obj_set_width(ui_lblbatPeigne, LV_SIZE_CONTENT);   /// 1
+    lv_obj_set_height(ui_lblbatPeigne, LV_SIZE_CONTENT);    /// 1
+    lv_obj_set_x(ui_lblbatPeigne, 0);
+    lv_obj_set_y(ui_lblbatPeigne, 108);
+    lv_obj_set_align(ui_lblbatPeigne, LV_ALIGN_CENTER);
+    lv_label_set_text(ui_lblbatPeigne, "100%");
+
     lv_obj_add_event_cb(ui_Screen2, ui_event_Screen2, LV_EVENT_ALL, NULL);
 
 }
@@ -63,5 +72,6 @@ void ui_Screen2_screen_destroy(void)
     ui_Screen2 = NULL;
     ui_lblTPeigne = NULL;
     ui_Label3 = NULL;
+    ui_lblbatPeigne = NULL;
 
 }

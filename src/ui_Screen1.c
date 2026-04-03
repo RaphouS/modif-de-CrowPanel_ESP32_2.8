@@ -8,6 +8,7 @@
 lv_obj_t * ui_Screen1 = NULL;
 lv_obj_t * ui_lblTChamp = NULL;
 lv_obj_t * ui_lblHChamp = NULL;
+lv_obj_t * ui_lblbatChamp = NULL;
 // event funtions
 void ui_event_Screen1(lv_event_t * e)
 {
@@ -51,6 +52,18 @@ void ui_Screen1_screen_init(void)
     lv_obj_set_style_text_opa(ui_lblHChamp, 255, LV_PART_MAIN | LV_STATE_DEFAULT);
     lv_obj_set_style_text_font(ui_lblHChamp, &lv_font_montserrat_20, LV_PART_MAIN | LV_STATE_DEFAULT);
 
+    ui_lblbatChamp = lv_label_create(ui_Screen1);
+    lv_obj_set_width(ui_lblbatChamp, 39);
+    lv_obj_set_height(ui_lblbatChamp, 17);
+    lv_obj_set_x(ui_lblbatChamp, 0);
+    lv_obj_set_y(ui_lblbatChamp, 108);
+    lv_obj_set_align(ui_lblbatChamp, LV_ALIGN_CENTER);
+    lv_label_set_text(ui_lblbatChamp, "100%");
+    lv_obj_set_style_text_color(ui_lblbatChamp, lv_color_hex(0x000000), LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_text_opa(ui_lblbatChamp, 255, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_text_align(ui_lblbatChamp, LV_TEXT_ALIGN_CENTER, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_text_font(ui_lblbatChamp, &lv_font_montserrat_14, LV_PART_MAIN | LV_STATE_DEFAULT);
+
     lv_obj_add_event_cb(ui_Screen1, ui_event_Screen1, LV_EVENT_ALL, NULL);
 
 }
@@ -63,5 +76,6 @@ void ui_Screen1_screen_destroy(void)
     ui_Screen1 = NULL;
     ui_lblTChamp = NULL;
     ui_lblHChamp = NULL;
+    ui_lblbatChamp = NULL;
 
 }

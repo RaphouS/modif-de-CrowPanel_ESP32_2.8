@@ -16,7 +16,8 @@ extern void ui_Screen4_screen_destroy(void);
 extern void ui_event_Screen4(lv_event_t * e);
 extern lv_obj_t * ui_Screen4;
 extern lv_obj_t * ui_lblTClem;
-extern lv_obj_t * ui_Label5;
+extern lv_obj_t * ui_lblHClem;
+extern lv_obj_t * ui_lblbatClem;
 // CUSTOM VARIABLES
 
 #ifdef __cplusplus

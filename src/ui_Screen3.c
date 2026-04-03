@@ -7,7 +7,8 @@
 
 lv_obj_t * ui_Screen3 = NULL;
 lv_obj_t * ui_lblTBureau = NULL;
-lv_obj_t * ui_Label4 = NULL;
+lv_obj_t * ui_lblHBureau = NULL;
+lv_obj_t * ui_lblbatB = NULL;
 // event funtions
 void ui_event_Screen3(lv_event_t * e)
 {
@@ -40,16 +41,24 @@ void ui_Screen3_screen_init(void)
     lv_obj_set_style_text_opa(ui_lblTBureau, 255, LV_PART_MAIN | LV_STATE_DEFAULT);
     lv_obj_set_style_text_font(ui_lblTBureau, &lv_font_montserrat_20, LV_PART_MAIN | LV_STATE_DEFAULT);
 
-    ui_Label4 = lv_label_create(ui_Screen3);
-    lv_obj_set_width(ui_Label4, LV_SIZE_CONTENT);   /// 1
-    lv_obj_set_height(ui_Label4, LV_SIZE_CONTENT);    /// 1
-    lv_obj_set_x(ui_Label4, 43);
-    lv_obj_set_y(ui_Label4, 15);
-    lv_obj_set_align(ui_Label4, LV_ALIGN_CENTER);
-    lv_label_set_text(ui_Label4, "HUMI");
-    lv_obj_set_style_text_color(ui_Label4, lv_color_hex(0x874E2F), LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_text_opa(ui_Label4, 255, LV_PART_MAIN | LV_STATE_DEFAULT);
-    lv_obj_set_style_text_font(ui_Label4, &lv_font_montserrat_20, LV_PART_MAIN | LV_STATE_DEFAULT);
+    ui_lblHBureau = lv_label_create(ui_Screen3);
+    lv_obj_set_width(ui_lblHBureau, LV_SIZE_CONTENT);   /// 1
+    lv_obj_set_height(ui_lblHBureau, LV_SIZE_CONTENT);    /// 1
+    lv_obj_set_x(ui_lblHBureau, 43);
+    lv_obj_set_y(ui_lblHBureau, 15);
+    lv_obj_set_align(ui_lblHBureau, LV_ALIGN_CENTER);
+    lv_label_set_text(ui_lblHBureau, "HUMI");
+    lv_obj_set_style_text_color(ui_lblHBureau, lv_color_hex(0x874E2F), LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_text_opa(ui_lblHBureau, 255, LV_PART_MAIN | LV_STATE_DEFAULT);
+    lv_obj_set_style_text_font(ui_lblHBureau, &lv_font_montserrat_20, LV_PART_MAIN | LV_STATE_DEFAULT);
+
+    ui_lblbatB = lv_label_create(ui_Screen3);
+    lv_obj_set_width(ui_lblbatB, LV_SIZE_CONTENT);   /// 1
+    lv_obj_set_height(ui_lblbatB, LV_SIZE_CONTENT);    /// 1
+    lv_obj_set_x(ui_lblbatB, 0);
+    lv_obj_set_y(ui_lblbatB, 108);
+    lv_obj_set_align(ui_lblbatB, LV_ALIGN_CENTER);
+    lv_label_set_text(ui_lblbatB, "100%");
 
     lv_obj_add_event_cb(ui_Screen3, ui_event_Screen3, LV_EVENT_ALL, NULL);
 
@@ -62,6 +71,7 @@ void ui_Screen3_screen_destroy(void)
     // NULL screen variables
     ui_Screen3 = NULL;
     ui_lblTBureau = NULL;
-    ui_Label4 = NULL;
+    ui_lblHBureau = NULL;
+    ui_lblbatB = NULL;
 
 }
