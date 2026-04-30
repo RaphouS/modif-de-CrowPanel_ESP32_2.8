@@ -4,6 +4,7 @@
 #include <WiFi.h>
 #include "ui.h"
 #include "com_esp_now.h"
+#include "sd_logger.h"
 
 static const uint16_t screenWidth  = 320;
 static const uint16_t screenHeight = 240;
@@ -14,7 +15,6 @@ static lv_color_t buf1[ screenWidth * screenHeight / 8 ];
 TFT_eSPI lcd = TFT_eSPI();
 uint16_t calData[5] = { 216, 3498, 324, 3534, 1 };
 
-// Variables pour le changement automatique d'écran
 static uint8_t currentScreen = 1;
 static uint32_t lastScreenChange = 0;
 const uint32_t SCREEN_INTERVAL = 15000;
@@ -78,7 +78,10 @@ void setup()
 
     ui_init();
 
-    // Initialiser le timer au démarrage
+    if (!sd_logger_init()) {
+        Serial.println(F("Avertissement: logs SD désactivés."));
+    }
+
     lastScreenChange = millis();
 
     if (!espnow_init()) {
@@ -91,7 +94,6 @@ void loop()
     lv_timer_handler();
     espnow_update_ui();
 
-    // Changement automatique d'écran toutes les 15 secondes
     if (millis() - lastScreenChange >= SCREEN_INTERVAL) {
         lastScreenChange = millis();
         currentScreen++;

@@ -53,7 +53,7 @@ void ui_Screen1_screen_init(void)
     lv_obj_set_style_text_font(ui_lblHChamp, &lv_font_montserrat_20, LV_PART_MAIN | LV_STATE_DEFAULT);
 
     ui_lblbatChamp = lv_label_create(ui_Screen1);
-    lv_obj_set_width(ui_lblbatChamp, 39);
+    lv_obj_set_width(ui_lblbatChamp, 72);
     lv_obj_set_height(ui_lblbatChamp, 17);
     lv_obj_set_x(ui_lblbatChamp, 0);
     lv_obj_set_y(ui_lblbatChamp, 108);
